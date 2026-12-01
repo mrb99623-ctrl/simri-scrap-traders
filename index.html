@@ -1,145 +1,352 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f23">
+
 <title>SIMRI SCRAP TRADERS</title>
+
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #eef2f3;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
-header {
-    background: #075c38;
-    color: white;
-    text-align: center;
-    padding: 22px 10px;
+
+body{
+  background:#f1f7f1;
+  color:#222;
 }
-header h2 { margin: 0; }
-.container { padding: 15px; }
-.card {
-    background: white;
-    padding: 18px;
-    margin-bottom: 15px;
-    border-radius: 12px;
-    box-shadow: 0 2px 7px #ccc;
+
+header{
+  background:linear-gradient(135deg,#075c20,#12a344);
+  color:white;
+  padding:24px 15px;
+  text-align:center;
+  border-radius:0 0 22px 22px;
 }
-h3 { color: #075c38; }
-input, button {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0;
-    box-sizing: border-box;
-    border-radius: 7px;
-    border: 1px solid #ccc;
+
+header h1{
+  font-size:25px;
+  margin-bottom:8px;
 }
-button {
-    background: #087b48;
-    color: white;
-    border: none;
-    font-weight: bold;
+
+header p{
+  font-size:13px;
 }
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
+
+.container{
+  padding:15px;
+  max-width:650px;
+  margin:auto;
 }
-td, th {
-    padding: 10px 5px;
-    border: 1px solid #ddd;
-    text-align: center;
+
+.box{
+  background:white;
+  padding:16px;
+  margin-bottom:15px;
+  border-radius:14px;
+  box-shadow:0 3px 12px #00000012;
 }
-th { background: #075c38; color: white; }
+
+h2{
+  font-size:19px;
+  color:#087f23;
+  margin-bottom:12px;
+}
+
+select,input{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:9px;
+  margin:7px 0;
+  font-size:15px;
+  background:white;
+}
+
+button{
+  background:#087f23;
+  color:white;
+  border:none;
+  padding:12px 16px;
+  border-radius:9px;
+  font-size:15px;
+  cursor:pointer;
+  margin:5px 2px;
+}
+
+button:active{
+  transform:scale(.98);
+}
+
+.rate{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 5px;
+  border-bottom:1px solid #eee;
+  gap:8px;
+}
+
+.rate:last-child{
+  border-bottom:none;
+}
+
+.rate strong{
+  color:#087f23;
+}
+
+.small{
+  font-size:12px;
+  color:#777;
+  margin-top:5px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.card{
+  background:#e8f7eb;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.card h3{
+  color:#087f23;
+  font-size:14px;
+}
+
+.card p{
+  font-size:12px;
+  margin-top:6px;
+}
+
+.result{
+  background:#e8f7eb;
+  padding:15px;
+  border-radius:10px;
+  margin-top:12px;
+  font-weight:bold;
+  color:#087f23;
+}
+
+.hidden{
+  display:none;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#777;
+  font-size:12px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h2>♻️ SIMRI SCRAP TRADERS</h2>
-<p>Daily Scrap Rate System</p>
+  <h1>♻ SIMRI SCRAP TRADERS</h1>
+  <p>INDIA'S SCRAP RATE & BUSINESS APP</p>
+  <p>कबाड़ का सही भाव, सही व्यापार</p>
 </header>
 
 <div class="container">
 
-<div class="card">
-<h3>📊 Dashboard</h3>
-<p>Welcome to Simri Scrap Traders</p>
-<p>Manage Your Scrap Business</p>
+  <div class="box">
+    <h2>📍 अपना शहर चुनें</h2>
+    <select id="city">
+      <option>Darbhanga</option>
+      <option>Muzaffarpur</option>
+      <option>Patna</option>
+      <option>Delhi</option>
+      <option>Mumbai</option>
+      <option>Kolkata</option>
+      <option>Other City</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>♻ Scrap Rates</h3>
+      <p>कबाड़ का बाजार भाव</p>
+    </div>
+    <div class="card">
+      <h3>📊 Profit</h3>
+      <p>मुनाफा कैलकुलेटर</p>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:15px">
+    <h2>📈 Today's Scrap Rates</h2>
+    <p class="small">Demo rates — वास्तविक बाजार भाव नहीं</p>
+    <div id="rateList"></div>
+  </div>
+
+  <div class="box">
+    <h2>🧮 Profit Calculator</h2>
+
+    <label>खरीद रेट (₹ प्रति किलो)</label>
+    <input type="number" id="buy" placeholder="जैसे 30">
+
+    <label>बिक्री रेट (₹ प्रति किलो)</label>
+    <input type="number" id="sell" placeholder="जैसे 40">
+
+    <label>कुल वजन (किलो)</label>
+    <input type="number" id="weight" placeholder="जैसे 100">
+
+    <button onclick="calculate()">मुनाफा निकालें</button>
+
+    <div id="result" class="result hidden"></div>
+  </div>
+
+  <div class="box">
+    <h2>🔐 Admin Panel (Demo)</h2>
+    <p class="small">
+      यह केवल इसी मोबाइल पर रेट बदलने का Demo है।
+      अभी सुरक्षित Admin Login नहीं जुड़ा है।
+    </p>
+
+    <input type="password" id="adminPassword"
+    placeholder="Demo Password">
+
+    <button onclick="openAdmin()">Admin खोलें</button>
+
+    <div id="adminPanel" class="hidden">
+
+      <select id="scrapSelect"></select>
+
+      <label>नया बाजार भाव (₹/kg)</label>
+      <input type="number" id="newRate" placeholder="नया रेट">
+
+      <button onclick="updateRate()">रेट अपडेट करें</button>
+
+      <p class="small" id="adminMessage"></p>
+
+    </div>
+  </div>
+
 </div>
 
-<div class="card">
-<h3>➕ Add Scrap Rate</h3>
-<input id="name" placeholder="Scrap Name">
-<input id="rate" type="number" placeholder="Rate Per KG">
-<button onclick="addRate()">Add Rate</button>
-</div>
-
-<div class="card">
-<h3>📋 Today's Scrap Rates</h3>
-<table>
-<thead>
-<tr><th>Item</th><th>Rate/KG</th></tr>
-</thead>
-<tbody id="rates"></tbody>
-</table>
-</div>
-
-<div class="card">
-<h3>🧮 Profit Calculator</h3>
-<input id="buy" type="number" placeholder="Buying Rate Per KG">
-<input id="sell" type="number" placeholder="Selling Rate Per KG">
-<button onclick="profit()">Calculate Profit</button>
-<h3 id="result"></h3>
-</div>
-
-</div>
+<footer>
+  <b>SIMRI SCRAP TRADERS</b>
+  <p>All Rights Reserved</p>
+  <p>Hindi | English</p>
+</footer>
 
 <script>
-let data = JSON.parse(localStorage.getItem("scrapRates") || "[]");
 
-function showRates() {
-    document.getElementById("rates").innerHTML = "";
-    data.forEach(item => {
-        document.getElementById("rates").innerHTML +=
-        `<tr><td>${item.name}</td><td>₹${item.rate}</td></tr>`;
-    });
+const defaultRates = [
+  {name:"लोहा / Iron",rate:30},
+  {name:"तांबा / Copper",rate:650},
+  {name:"पीतल / Brass",rate:420},
+  {name:"एल्युमिनियम / Aluminium",rate:130},
+  {name:"स्टील / Steel",rate:35},
+  {name:"प्लास्टिक / Plastic",rate:15},
+  {name:"पेपर / Paper",rate:12},
+  {name:"गत्ता / Cardboard",rate:8},
+  {name:"बैटरी / Battery",rate:90},
+  {name:"ई-वेस्ट / E-Waste",rate:50},
+  {name:"मोटर / Motor",rate:45}
+];
+
+let rates = JSON.parse(
+  localStorage.getItem("scrapRates")
+) || defaultRates;
+
+function showRates(){
+
+  const list = document.getElementById("rateList");
+  const select = document.getElementById("scrapSelect");
+
+  list.innerHTML = "";
+  select.innerHTML = "";
+
+  rates.forEach((item,index)=>{
+
+    list.innerHTML += `
+      <div class="rate">
+        <span>${item.name}</span>
+        <strong>₹${item.rate}/kg</strong>
+      </div>
+    `;
+
+    select.innerHTML += `
+      <option value="${index}">${item.name}</option>
+    `;
+
+  });
+
 }
 
-function addRate() {
-    let name = document.getElementById("name").value.trim();
-    let rate = Number(document.getElementById("rate").value);
+function calculate(){
 
-    if (!name || !Number.isFinite(rate) || rate <= 0) {
-        alert("Please enter valid details");
-        return;
-    }
+  const buy = Number(document.getElementById("buy").value);
+  const sell = Number(document.getElementById("sell").value);
+  const weight = Number(document.getElementById("weight").value);
 
-    data.push({name, rate});
-    localStorage.setItem("scrapRates", JSON.stringify(data));
-    document.getElementById("name").value = "";
-    document.getElementById("rate").value = "";
-    showRates();
+  if(buy<=0 || sell<=0 || weight<=0){
+    alert("कृपया सभी जानकारी सही भरें");
+    return;
+  }
+
+  const profit = (sell-buy)*weight;
+
+  const result = document.getElementById("result");
+
+  result.classList.remove("hidden");
+
+  result.innerHTML = `
+    खरीद लागत: ₹${(buy*weight).toFixed(2)}<br>
+    बिक्री राशि: ₹${(sell*weight).toFixed(2)}<br>
+    अनुमानित मुनाफा: ₹${profit.toFixed(2)}
+  `;
+
 }
 
-function profit() {
-    let buy = Number(document.getElementById("buy").value);
-    let sell = Number(document.getElementById("sell").value);
+function openAdmin(){
 
-    if (document.getElementById("buy").value === "" ||
-        document.getElementById("sell").value === "") {
-        alert("Enter both rates");
-        return;
-    }
+  const password = document.getElementById("adminPassword").value;
 
-    let result = sell - buy;
-    document.getElementById("result").innerText =
-        result >= 0 ? "Profit: ₹" + result + " per KG"
-                    : "Loss: ₹" + Math.abs(result) + " per KG";
+  if(password === "1234"){
+    document.getElementById("adminPanel").classList.remove("hidden");
+  }else{
+    alert("गलत Demo Password");
+  }
+
+}
+
+function updateRate(){
+
+  const index = Number(document.getElementById("scrapSelect").value);
+  const newRate = Number(document.getElementById("newRate").value);
+
+  if(newRate<=0){
+    alert("सही रेट डालें");
+    return;
+  }
+
+  rates[index].rate = newRate;
+
+  localStorage.setItem("scrapRates",JSON.stringify(rates));
+
+  showRates();
+
+  document.getElementById("adminMessage").innerText =
+    "रेट अपडेट हो गया।";
+
 }
 
 showRates();
+
 </script>
 
 </body>
-  </html>
+    </html>
