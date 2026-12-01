@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMRI SCRAP TRADERS</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f3;
+}
+header {
+    background: #075c38;
+    color: white;
+    text-align: center;
+    padding: 22px 10px;
+}
+header h2 { margin: 0; }
+.container { padding: 15px; }
+.card {
+    background: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px #ccc;
+}
+h3 { color: #075c38; }
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0;
+    box-sizing: border-box;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+}
+button {
+    background: #087b48;
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+td, th {
+    padding: 10px 5px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+th { background: #075c38; color: white; }
+</style>
+</head>
+<body>
+
+<header>
+<h2>♻️ SIMRI SCRAP TRADERS</h2>
+<p>Daily Scrap Rate System</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>📊 Dashboard</h3>
+<p>Welcome to Simri Scrap Traders</p>
+<p>Manage Your Scrap Business</p>
+</div>
+
+<div class="card">
+<h3>➕ Add Scrap Rate</h3>
+<input id="name" placeholder="Scrap Name">
+<input id="rate" type="number" placeholder="Rate Per KG">
+<button onclick="addRate()">Add Rate</button>
+</div>
+
+<div class="card">
+<h3>📋 Today's Scrap Rates</h3>
+<table>
+<thead>
+<tr><th>Item</th><th>Rate/KG</th></tr>
+</thead>
+<tbody id="rates"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h3>🧮 Profit Calculator</h3>
+<input id="buy" type="number" placeholder="Buying Rate Per KG">
+<input id="sell" type="number" placeholder="Selling Rate Per KG">
+<button onclick="profit()">Calculate Profit</button>
+<h3 id="result"></h3>
+</div>
+
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("scrapRates") || "[]");
+
+function showRates() {
+    document.getElementById("rates").innerHTML = "";
+    data.forEach(item => {
+        document.getElementById("rates").innerHTML +=
+        `<tr><td>${item.name}</td><td>₹${item.rate}</td></tr>`;
+    });
+}
+
+function addRate() {
+    let name = document.getElementById("name").value.trim();
+    let rate = Number(document.getElementById("rate").value);
+
+    if (!name || !Number.isFinite(rate) || rate <= 0) {
+        alert("Please enter valid details");
+        return;
+    }
+
+    data.push({name, rate});
+    localStorage.setItem("scrapRates", JSON.stringify(data));
+    document.getElementById("name").value = "";
+    document.getElementById("rate").value = "";
+    showRates();
+}
+
+function profit() {
+    let buy = Number(document.getElementById("buy").value);
+    let sell = Number(document.getElementById("sell").value);
+
+    if (document.getElementById("buy").value === "" ||
+        document.getElementById("sell").value === "") {
+        alert("Enter both rates");
+        return;
+    }
+
+    let result = sell - buy;
+    document.getElementById("result").innerText =
+        result >= 0 ? "Profit: ₹" + result + " per KG"
+                    : "Loss: ₹" + Math.abs(result) + " per KG";
+}
+
+showRates();
+</script>
+
+</body>
+  </html>
